@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brief Builder — Your Complete Photo Brief in Minutes</title>
+  <meta name="description" content="AI-generated photo briefs: moodboard, shot list, brand voice, and captions — ready to share with your photographer in minutes, not hours.">
+  <meta property="og:title" content="Brief Builder — Your Complete Photo Brief in Minutes">
+  <meta property="og:description" content="AI-generated photo briefs: moodboard, shot list, brand voice, and captions — ready to share in minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://briefbuilder.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Brief Builder — Your Complete Photo Brief in Minutes">
+  <meta name="twitter:description" content="AI-generated photo briefs: moodboard, shot list, brand voice, and captions — ready to share in minutes.">
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+      color: #000;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    :root {
+      --green: #00C853;
+      --green-dark: #00A843;
+      --green-glow: rgba(0,200,83,0.18);
+      --black: #000;
+      --white: #fff;
+      --gray: #6B7280;
+      --light: #F3F4F6;
+      --border: #E5E7EB;
+      --pinterest: #E60023;
+    }
+    h1,h2,h3,h4 { font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+    img { display: block; max-width: 100%; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: .95rem; font-weight: 700; padding: 14px 28px;
+      border-radius: 10px; text-decoration: none; border: none; cursor: pointer;
+      transition: all .2s; min-height: 50px; font-family: inherit; letter-spacing: -.01em;
+      white-space: nowrap;
+    }
+    .btn-green  { background: var(--green); color: #fff; }
+    .btn-green:hover  { background: var(--green-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,200,83,.35); }
+    .btn-white  { background: #fff; color: var(--green); box-shadow: 0 4px 20px rgba(0,0,0,.15); }
+    .btn-white:hover  { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,.2); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4); }
+    .btn-outline:hover { border-color: rgba(255,255,255,.85); background: rgba(255,255,255,.08); }
+    .btn-ghost  { background: rgba(255,255,255,.06); color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.12); }
+    .btn-ghost:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    #hdr {
+      position: sticky; top: 0; z-index: 300;
+      background: rgba(0,0,0,.96);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      transition: box-shadow .3s;
+    }
+    #hdr.scrolled { box-shadow: 0 4px 40px rgba(0,0,0,.5); }
+    .hdr-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo-link {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .logo-img { width: 36px; height: 36px; object-fit: contain; }
+    .logo-name {
+      font-size: 1.15rem; font-weight: 800; letter-spacing: -.03em;
+      color: var(--green); line-height: 1;
+    }
+    .desk-nav { display: flex; align-items: center; gap: 2px; }
+    .desk-nav a {
+      color: rgba(255,255,255,.65); text-decoration: none;
+      font-size: .88rem; font-weight: 500; padding: 8px 13px; border-radius: 8px;
+      transition: color .2s, background .2s; white-space: nowrap;
+    }
+    .desk-nav a:hover { color: #fff; background: rgba(255,255,255,.07); }
+    .desk-nav .nav-cta {
+      background: var(--green); color: #fff !important;
+      margin-left: 6px; padding: 8px 16px !important; font-weight: 700 !important;
+    }
+    .desk-nav .nav-cta:hover { background: var(--green-dark) !important; }
+    /* Hamburger */
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 8px; }
+    .burger span { display: block; width: 22px; height: 2px; background: rgba(255,255,255,.85); border-radius: 2px; transition: .3s; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mob-nav {
+      display: none; flex-direction: column; background: #000;
+      border-top: 1px solid rgba(255,255,255,.07); padding: 12px 24px 24px;
+    }
+    .mob-nav.open { display: flex; }
+    .mob-nav a {
+      color: rgba(255,255,255,.7); text-decoration: none; font-size: 1rem; font-weight: 500;
+      padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .mob-nav a:last-child { border: none; color: var(--green); font-weight: 700; margin-top: 4px; }
+    @media (max-width: 768px) { .desk-nav { display: none; } .burger { display: flex; } }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      background: #000; color: #fff;
+      padding: 96px 24px 80px; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 800px;
+      background: radial-gradient(ellipse, rgba(0,200,83,.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 820px; margin: 0 auto; position: relative; z-index: 1; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,200,83,.1); border: 1px solid rgba(0,200,83,.25);
+      color: var(--green); font-size: .72rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 100px; margin-bottom: 32px;
+    }
+    .badge-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6.5vw, 4.6rem);
+      font-weight: 800; letter-spacing: -.035em; margin-bottom: 22px; color: #fff;
+    }
+    .hero h1 em { font-style: normal; color: var(--green); }
+    .hero-sub {
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      color: rgba(255,255,255,.58); max-width: 620px; margin: 0 auto 40px;
+      line-height: 1.78;
+    }
+
+    /* Hero output pills */
+    .output-pills {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 44px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.7); font-size: .78rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 100px;
+    }
+    .pill-icon { color: var(--green); font-size: .85rem; }
+
+    /* Hero email capture */
+    .hero-email-row {
+      display: flex; gap: 10px; max-width: 480px; margin: 0 auto 14px;
+    }
+    .hero-email-input {
+      flex: 1; padding: 15px 18px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+      border-radius: 10px; color: #fff; font-size: .95rem; font-family: inherit;
+      outline: none; transition: border-color .2s;
+      min-height: 50px;
+    }
+    .hero-email-input::placeholder { color: rgba(255,255,255,.35); }
+    .hero-email-input:focus { border-color: rgba(0,200,83,.6); }
+    .hero-email-note {
+      font-size: .75rem; color: rgba(255,255,255,.28); margin-bottom: 0;
+    }
+    @media (max-width: 520px) {
+      .hero-email-row { flex-direction: column; }
+    }
+
+    /* What you get strip */
+    .hero-outputs {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+      margin-top: 64px; padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .hero-output-item {
+      display: flex; align-items: center; gap: 10px;
+      color: rgba(255,255,255,.55); font-size: .85rem; font-weight: 500;
+    }
+    .hero-output-item .ico { font-size: 1.1rem; }
+
+    /* ============================================================
+       PROBLEM
+    ============================================================ */
+    .problem { background: var(--light); }
+    .s { padding: 88px 24px; }
+    .c { max-width: 1200px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-block; color: var(--green); font-size: .72rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .stitle { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 800; letter-spacing: -.03em; margin-bottom: 16px; }
+    .ssub { font-size: 1.05rem; color: var(--gray); max-width: 560px; margin: 0 auto; line-height: 1.75; }
+    .ssub-dark { color: rgba(255,255,255,.48); }
+    .tc { text-align: center; }
+
+    .pain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 52px; }
+    @media(max-width:768px){ .pain-grid { grid-template-columns: 1fr; } }
+    .pain-card {
+      background: #fff; border-radius: 18px; padding: 34px 28px;
+      border: 1px solid var(--border); transition: transform .25s, box-shadow .25s;
+    }
+    .pain-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,.08); }
+    .pain-icon { font-size: 2.2rem; margin-bottom: 18px; }
+    .pain-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+    .pain-card p { font-size: .9rem; color: var(--gray); line-height: 1.75; }
+    .problem-cta {
+      margin-top: 48px; background: #000; color: #fff; border-radius: 18px;
+      padding: 36px 40px; text-align: center;
+      font-size: clamp(1rem,2.2vw,1.2rem); font-weight: 600; line-height: 1.6;
+    }
+    .hl { color: var(--green); }
+
+    /* ============================================================
+       WHAT YOU GET
+    ============================================================ */
+    .what { background: #fff; }
+    .what-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 52px; }
+    @media(max-width:900px){ .what-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:560px){ .what-grid { grid-template-columns: 1fr; } }
+    .what-card {
+      border-radius: 18px; padding: 30px 26px; border: 1px solid var(--border);
+      background: var(--light); transition: transform .25s, box-shadow .25s;
+    }
+    .what-card:hover { transform: translateY(-4px); box-shadow: 0 14px 44px rgba(0,0,0,.07); }
+    .what-card.featured {
+      background: #000; border-color: rgba(0,200,83,.3); grid-column: span 1;
+    }
+    .what-icon { font-size: 2rem; margin-bottom: 16px; }
+    .what-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .what-card.featured h3 { color: #fff; }
+    .what-card p { font-size: .88rem; color: var(--gray); line-height: 1.7; }
+    .what-card.featured p { color: rgba(255,255,255,.5); }
+    .what-tag {
+      display: inline-flex; align-items: center;
+      background: rgba(0,200,83,.12); border: 1px solid rgba(0,200,83,.25);
+      color: var(--green); font-size: .68rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 100px; margin-bottom: 14px;
+    }
+
+    /* ============================================================
+       HOW IT WORKS
+    ============================================================ */
+    .how { background: var(--light); }
+    .steps { margin-top: 64px; display: flex; flex-direction: column; }
+    .step-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 72px;
+      align-items: center; padding: 64px 0; border-bottom: 1px solid var(--border);
+    }
+    .step-row:last-child { border: none; }
+    .step-row.flip .step-txt { order: 2; }
+    .step-row.flip .step-vis { order: 1; }
+    @media(max-width:768px){
+      .step-row, .step-row.flip { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
+      .step-row.flip .step-txt { order: 1; }
+      .step-row.flip .step-vis { order: 2; }
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; background: var(--green); color: #fff;
+      font-size: 1.1rem; font-weight: 800; border-radius: 14px; margin-bottom: 20px;
+    }
+    .step-txt h3 { font-size: 1.55rem; margin-bottom: 12px; }
+    .step-txt p { font-size: 1rem; color: var(--gray); line-height: 1.75; }
+    .step-vis {
+      border-radius: 18px; overflow: hidden; aspect-ratio: 4/3;
+      position: relative; background: var(--light);
+    }
+
+    /* Upload mockup */
+    .up-mock {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px; padding: 32px;
+      background: #f8f9fa;
+    }
+    .up-zone {
+      width: 100%; border: 2px dashed rgba(0,200,83,.4); border-radius: 12px;
+      padding: 28px; display: flex; flex-direction: column;
+      align-items: center; gap: 8px; background: rgba(0,200,83,.03);
+    }
+    .up-zone .ico { font-size: 2rem; }
+    .up-zone p { font-size: .83rem; color: var(--gray); text-align: center; font-weight: 500; }
+    .up-zone p strong { color: var(--green); display: block; font-size: .88rem; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .chip {
+      background: rgba(0,200,83,.1); border: 1px solid rgba(0,200,83,.25);
+      color: var(--green); font-size: .7rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 100px;
+    }
+
+    /* Brief preview mockup */
+    .brief-mock {
+      width: 100%; height: 100%; background: #0a0a0a; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .bm-header {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .bm-title { font-size: .7rem; color: rgba(255,255,255,.4); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+    .bm-badge {
+      font-size: .65rem; color: var(--green);
+      background: rgba(0,200,83,.12); border: 1px solid rgba(0,200,83,.25);
+      padding: 3px 10px; border-radius: 100px; font-weight: 700;
+    }
+    .bm-sections { display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .bm-section-row {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .bm-sec-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .bm-sec-label { font-size: .72rem; color: rgba(255,255,255,.55); font-weight: 500; }
+    .bm-sec-check { margin-left: auto; color: var(--green); font-size: .75rem; }
+    .bm-progress {
+      display: flex; gap: 4px; align-items: center; margin-top: 4px;
+    }
+    .bm-progress span { font-size: .65rem; color: rgba(255,255,255,.3); }
+    .bm-bar { flex: 1; height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+    .bm-bar-fill { height: 100%; background: var(--green); border-radius: 2px; }
+
+    /* Share mockup */
+    .share-mock {
+      width: 100%; height: 100%; background: #fff; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .share-title { font-size: .82rem; font-weight: 700; color: #000; }
+    .share-link {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--light); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px;
+    }
+    .share-link span { font-size: .75rem; color: var(--green); font-weight: 600; flex: 1; }
+    .share-link .copy { background: var(--green); color: #fff; font-size: .68rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+    .share-preview-box { background: #0a0a0a; border-radius: 10px; padding: 12px; flex: 1; }
+    .share-preview-label { font-size: .65rem; color: rgba(255,255,255,.35); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .08em; }
+    .mini-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; }
+    .mini-cell { border-radius: 4px; overflow: hidden; aspect-ratio: 1; }
+    .mini-cell img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ============================================================
+       BEFORE / AFTER
+    ============================================================ */
+    .bva { background: #000; color: #fff; }
+    .bva .stitle { color: #fff; }
+
+    .bva-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px;
+      align-items: start;
+    }
+    @media(max-width:768px){ .bva-layout { grid-template-columns: 1fr; } }
+
+    /* --- BEFORE card (Pinterest) --- */
+    .bva-card { border-radius: 18px; overflow: hidden; }
+    .bva-before { border: 1px solid rgba(239,68,68,.25); }
+    .bva-after  { border: 1px solid rgba(0,200,83,.25); }
+
+    .bva-head {
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .bva-head.bef { background: rgba(239,68,68,.08); border-bottom: 1px solid rgba(239,68,68,.15); }
+    .bva-head.aft { background: rgba(0,200,83,.08);  border-bottom: 1px solid rgba(0,200,83,.15);  }
+    .bva-label { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .bva-head.bef .bva-label { color: #ef4444; }
+    .bva-head.aft .bva-label { color: var(--green); }
+    .bva-time { font-size: .75rem; font-weight: 600; }
+    .bva-head.bef .bva-time { color: rgba(255,255,255,.3); }
+    .bva-head.aft .bva-time { color: var(--green); }
+
+    /* Pinterest board */
+    .pinterest-board-wrap { background: #fff; padding: 12px; }
+    .p-topbar {
+      display: flex; align-items: center; gap: 7px; margin-bottom: 10px;
+      padding-bottom: 8px; border-bottom: 1px solid #eee;
+    }
+    .p-logo {
+      width: 22px; height: 22px; background: var(--pinterest); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .p-info { font-size: .7rem; color: #555; font-weight: 600; }
+    .p-info span { color: #999; font-weight: 400; }
+    .masonry {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 6px;
+    }
+    .pin {
+      border-radius: 8px; overflow: hidden; position: relative; background: #e8e8e8;
+    }
+    .pin img { width: 100%; display: block; object-fit: cover; }
+    .save-btn {
+      position: absolute; top: 6px; right: 6px;
+      background: var(--pinterest); color: #fff;
+      font-size: 8px; font-weight: 800; padding: 3px 8px; border-radius: 100px;
+    }
+    .pin-note {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,.9);
+      font-size: 7.5px; color: #333; padding: 3px 5px; line-height: 1.3;
+    }
+    .p-chaos { text-align: center; font-size: .72rem; color: #aaa; padding: 8px 0 4px; font-style: italic; }
+    .bva-caption {
+      padding: 12px 18px; text-align: center; font-size: .82rem; font-weight: 600; font-style: italic;
+    }
+    .bva-caption.bef { background: rgba(239,68,68,.05); color: rgba(255,100,100,.65); border-top: 1px solid rgba(239,68,68,.1); }
+    .bva-caption.aft { background: rgba(0,200,83,.05); color: var(--green); border-top: 1px solid rgba(0,200,83,.1); }
+
+    /* Brief Builder output with tabs */
+    .bb-output { background: #0d0d0d; padding: 14px; }
+    .tab-bar {
+      display: flex; gap: 4px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1);
+      background: transparent; color: rgba(255,255,255,.45); font-size: .72rem; font-weight: 600;
+      cursor: pointer; transition: all .2s; font-family: inherit; white-space: nowrap;
+    }
+    .tab-btn:hover { color: rgba(255,255,255,.7); border-color: rgba(255,255,255,.2); }
+    .tab-btn.active {
+      background: var(--green); color: #fff; border-color: var(--green);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Tab: Moodboard */
+    .mb-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; }
+    .mb-tile {
+      border-radius: 6px; overflow: hidden; position: relative;
+      aspect-ratio: 3/4;
+    }
+    .mb-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mb-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.85));
+      font-size: 7.5px; color: rgba(255,255,255,.9);
+      padding: 12px 4px 4px; text-align: center; font-weight: 600;
+    }
+    .mb-palette { display: flex; gap: 3px; margin-top: 6px; }
+    .mb-sw { height: 5px; flex: 1; border-radius: 3px; }
+
+    /* Tab: Shot List */
+    .shot-list { display: flex; flex-direction: column; gap: 6px; }
+    .shot-row {
+      display: grid; grid-template-columns: auto 1fr auto;
+      gap: 8px; align-items: start;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 8px; padding: 8px 10px;
+    }
+    .shot-priority {
+      font-size: .62rem; font-weight: 800; padding: 2px 7px;
+      border-radius: 100px; text-align: center; white-space: nowrap;
+    }
+    .shot-priority.hero { background: rgba(0,200,83,.15); color: var(--green); }
+    .shot-priority.sup  { background: rgba(255,200,0,.12); color: #ffd000; }
+    .shot-priority.det  { background: rgba(100,100,255,.12); color: #9999ff; }
+    .shot-name { font-size: .75rem; color: rgba(255,255,255,.8); font-weight: 600; line-height: 1.3; }
+    .shot-spec { font-size: .65rem; color: rgba(255,255,255,.35); font-style: italic; margin-top: 2px; }
+    .shot-check { font-size: .75rem; color: var(--green); align-self: center; }
+
+    /* Tab: Brand Voice */
+    .bv-section { display: flex; flex-direction: column; gap: 10px; }
+    .bv-adjectives { display: flex; gap: 5px; flex-wrap: wrap; }
+    .bv-adj {
+      background: rgba(0,200,83,.1); border: 1px solid rgba(0,200,83,.2);
+      color: var(--green); font-size: .72rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 100px;
+    }
+    .bv-block {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 8px; padding: 10px 12px;
+    }
+    .bv-block-label { font-size: .62rem; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+    .bv-block-content { font-size: .72rem; color: rgba(255,255,255,.65); line-height: 1.6; }
+    .bv-avoid { color: rgba(239,68,68,.7); }
+    .bv-refs { display: flex; gap: 5px; flex-wrap: wrap; }
+    .bv-ref {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.55); font-size: .68rem; font-weight: 600;
+      padding: 3px 9px; border-radius: 100px;
+    }
+
+    /* Tab: Captions */
+    .cap-list { display: flex; flex-direction: column; gap: 8px; }
+    .cap-item {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 8px; padding: 10px 12px;
+    }
+    .cap-platform {
+      font-size: .62rem; color: var(--green); font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px;
+    }
+    .cap-text { font-size: .72rem; color: rgba(255,255,255,.65); line-height: 1.6; }
+    .cap-tags { font-size: .68rem; color: rgba(0,200,83,.6); margin-top: 4px; }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    .gallery { background: var(--light); }
+    .gal-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 52px; }
+    @media(max-width:1024px){ .gal-grid { grid-template-columns: repeat(3,1fr); } }
+    @media(max-width:640px) { .gal-grid { grid-template-columns: repeat(2,1fr); } }
+    .gal-item { border-radius: 14px; overflow: hidden; position: relative; aspect-ratio: 3/4; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.65), transparent 50%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-cap {
+      position: absolute; bottom: 14px; left: 14px; right: 14px;
+      color: rgba(255,255,255,.9); font-size: .78rem; font-weight: 600;
+      opacity: 0; transition: opacity .3s;
+    }
+    .gal-item:hover .gal-cap { opacity: 1; }
+    .gal-cta { text-align: center; margin-top: 36px; }
+    .gal-cta p { font-size: 1rem; color: var(--gray); margin-bottom: 22px; line-height: 1.65; }
+    .gal-cta p strong { color: #000; }
+
+    /* ============================================================
+       WHO IT'S FOR
+    ============================================================ */
+    .wif { background: #000; color: #fff; }
+    .wif .stitle { color: #fff; }
+    .wif-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 52px; }
+    @media(max-width:768px){ .wif-grid { grid-template-columns: 1fr; } }
+    .wif-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 18px; padding: 34px 28px; transition: border-color .25s, background .25s;
+    }
+    .wif-card:hover { border-color: rgba(0,200,83,.4); background: rgba(0,200,83,.05); }
+    .wif-ico { font-size: 2.2rem; margin-bottom: 18px; }
+    .wif-card h3 { font-size: 1.05rem; margin-bottom: 10px; color: #fff; }
+    .wif-card p { font-size: .9rem; color: rgba(255,255,255,.45); line-height: 1.75; }
+
+    /* ============================================================
+       STATS
+    ============================================================ */
+    .stats { background: var(--light); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 52px; }
+    @media(max-width:640px){ .stats-grid { grid-template-columns: 1fr; gap: 24px; } }
+    .stat { text-align: center; }
+    .stat-n { font-size: clamp(3rem,6vw,4.5rem); font-weight: 800; color: var(--green); letter-spacing: -.04em; line-height: 1; margin-bottom: 8px; }
+    .stat-l { font-size: .9rem; color: var(--gray); font-weight: 500; line-height: 1.5; }
+    .stats-note { text-align: center; margin-top: 40px; font-size: .88rem; color: var(--gray); font-style: italic; }
+    .stats-note strong { color: #000; font-style: normal; }
+
+    /* ============================================================
+       WAITLIST
+    ============================================================ */
+    .waitlist { background: #fff; }
+    .wl-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .wl-inner .stitle { text-align: center; }
+    .tally-wrap {
+      margin-top: 36px; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--light);
+    }
+
+    /* ============================================================
+       FAQ
+    ============================================================ */
+    .faq { background: var(--light); }
+    .faq-list { max-width: 740px; margin: 52px auto 0; display: flex; flex-direction: column; gap: 8px; }
+    .faq-item {
+      background: #fff; border-radius: 14px; border: 1px solid var(--border); overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; background: none; border: none; cursor: pointer;
+      font-size: .95rem; font-weight: 700; color: #000; text-align: left;
+      transition: background .2s; font-family: inherit;
+    }
+    .faq-q:hover { background: var(--light); }
+    .faq-chev { width: 20px; height: 20px; color: var(--green); flex-shrink: 0; transition: transform .3s; }
+    .faq-item.open .faq-chev { transform: rotate(180deg); }
+    .faq-a {
+      display: none; padding: 16px 24px 20px;
+      font-size: .9rem; color: var(--gray); line-height: 1.8;
+      border-top: 1px solid var(--border);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ============================================================
+       FINAL CTA
+    ============================================================ */
+    .fcta {
+      background: linear-gradient(135deg, #00C853 0%, #00A843 60%, #008f38 100%);
+      color: #fff; text-align: center; padding: 108px 24px; position: relative; overflow: hidden;
+    }
+    .fcta::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,.08), transparent 60%);
+      pointer-events: none;
+    }
+    .fcta-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+    .fcta h2 { font-size: clamp(2.2rem,5.5vw,3.8rem); margin-bottom: 18px; }
+    .fcta p { font-size: 1.1rem; color: rgba(255,255,255,.8); margin-bottom: 40px; line-height: 1.7; }
+    .fcta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer { background: #000; padding: 44px 24px; text-align: center; }
+    .ft-inner { max-width: 800px; margin: 0 auto; }
+    .ft-logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--green); text-decoration: none;
+      font-size: 1.15rem; font-weight: 800; letter-spacing: -.03em; margin-bottom: 22px;
+    }
+    .ft-logo img { width: 28px; height: 28px; object-fit: contain; }
+    .ft-links { display: flex; gap: 28px; justify-content: center; margin-bottom: 22px; flex-wrap: wrap; }
+    .ft-links a { color: rgba(255,255,255,.4); text-decoration: none; font-size: .85rem; transition: color .2s; }
+    .ft-links a:hover { color: #fff; }
+    .ft-socials { display: flex; gap: 12px; justify-content: center; margin-bottom: 28px; }
+    .soc {
+      width: 38px; height: 38px; background: rgba(255,255,255,.06);
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; color: rgba(255,255,255,.5); transition: background .2s, color .2s;
+    }
+    .soc:hover { background: rgba(0,200,83,.18); color: var(--green); }
+    .ft-copy { font-size: .78rem; color: rgba(255,255,255,.25); }
+
+    /* ============================================================
+       RESPONSIVE UTILITY
+    ============================================================ */
+    @media(max-width:640px) {
+      .s { padding: 64px 20px; }
+      .hero { padding: 72px 20px 64px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===========================================================
+     HEADER
+=========================================================== -->
+<header id="hdr">
+  <div class="hdr-inner">
+    <a href="#" class="logo-link">
+      <img src="images/logo.png" alt="Brief Builder logo" class="logo-img">
+      <span class="logo-name">Brief Builder</span>
+    </a>
+
+    <nav class="desk-nav">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#what-you-get">What You Get</a>
+      <a href="#faq">FAQ</a>
+      <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mob-nav" id="mob-nav">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#what-you-get">What You Get</a>
+    <a href="#faq">FAQ</a>
+    <a href="#waitlist">Join Waitlist →</a>
+  </nav>
+</header>
+
+
+<!-- ===========================================================
+     HERO
+=========================================================== -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+
+    <div class="badge">
+      <span class="badge-dot"></span>
+      AI-Powered Creative Briefs
+    </div>
+
+    <h1>
+      Your complete photo brief,<br>
+      <em>generated in minutes.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Marketing teams: stop burning hours on Pinterest. Brief Builder generates your full creative brief — moodboard, shot list, brand voice, and captions — ready to share with your photographer.
+    </p>
+
+    <!-- Output pills -->
+    <div class="output-pills">
+      <span class="pill"><span class="pill-icon">🎨</span> AI Moodboard</span>
+      <span class="pill"><span class="pill-icon">📋</span> Shot List</span>
+      <span class="pill"><span class="pill-icon">🎯</span> Brand Voice & Style</span>
+      <span class="pill"><span class="pill-icon">✍️</span> Caption Generation</span>
+      <span class="pill"><span class="pill-icon">🔗</span> One Shareable Link</span>
+    </div>
+
+    <!-- Email capture -->
+    <div class="hero-email-row">
+      <input
+        type="email"
+        id="hero-email"
+        class="hero-email-input"
+        placeholder="Enter your work email"
+        autocomplete="email"
+      >
+      <button class="btn btn-green" id="hero-cta-btn">
+        Join Waitlist
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="hero-email-note">Free to join · Early access · No credit card required</p>
+
+    <!-- What's inside strip -->
+    <div class="hero-outputs">
+      <div class="hero-output-item"><span class="ico">🎨</span> Cohesive moodboard</div>
+      <div class="hero-output-item"><span class="ico">📸</span> Structured shot list</div>
+      <div class="hero-output-item"><span class="ico">🎯</span> Brand voice guide</div>
+      <div class="hero-output-item"><span class="ico">✍️</span> AI-written captions</div>
+      <div class="hero-output-item"><span class="ico">🔗</span> Shareable in one click</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     PROBLEM
+=========================================================== -->
+<section class="s problem" id="problem">
+  <div class="c">
+    <div class="tc">
+      <span class="eyebrow">The Problem</span>
+      <h2 class="stitle">The Pinterest problem.</h2>
+      <p class="ssub">
+        Right now, creating a photo brief means opening Pinterest, saving random pins, screenshotting 15 images, and hoping your photographer interprets it the way you meant.
+      </p>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">⏱️</div>
+        <h3>Takes forever</h3>
+        <p>2+ hours scrolling Pinterest, saving pins, organizing them into something that vaguely makes sense — and you're still not sure it's cohesive.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🎨</div>
+        <h3>Messy and inconsistent</h3>
+        <p>Random pins with clashing styles and colors. Your "moodboard" looks like a chaotic collage with scribbled notes, not a clear creative direction.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😵</div>
+        <h3>Photographers still guess</h3>
+        <p>You send 47 Pinterest screenshots. They interpret "modern minimalist" completely differently. Three revision rounds later, you're over budget and behind schedule.</p>
+      </div>
+    </div>
+
+    <div class="problem-cta">
+      There's no structure. No brief. No alignment. Just chaos passed off as creative direction.<br>
+      <span class="hl">Brief Builder fixes all of it — in one place.</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     WHAT YOU GET
+=========================================================== -->
+<section class="s what" id="what-you-get">
+  <div class="c">
+    <div class="tc">
+      <span class="eyebrow">What You Get</span>
+      <h2 class="stitle">One brief. Everything your photographer needs.</h2>
+      <p class="ssub">
+        Brief Builder doesn't just make a moodboard. It generates your complete creative brief — everything in one professional document, shareable with one link.
+      </p>
+    </div>
+
+    <div class="what-grid">
+
+      <div class="what-card">
+        <div class="what-tag">AI Generated</div>
+        <div class="what-icon">🎨</div>
+        <h3>AI Moodboard</h3>
+        <p>Cohesive visual reference board built from your brand assets — not random Pinterest pins. Every image labeled by shot type: Hero, Supporting, Detail.</p>
+      </div>
+
+      <div class="what-card">
+        <div class="what-tag">Structured</div>
+        <div class="what-icon">📋</div>
+        <h3>Shot List</h3>
+        <p>Priority-ranked table: shot name, technical specs, angle, props, lighting direction, and deliverable format. Crystal clear. Zero guesswork.</p>
+      </div>
+
+      <div class="what-card">
+        <div class="what-tag">On-Brand</div>
+        <div class="what-icon">🎯</div>
+        <h3>Brand Voice & Style</h3>
+        <p>Brand adjectives, tone positioning, reference aesthetics, and a "what to avoid" guide — so your photographer understands not just what to shoot, but how.</p>
+      </div>
+
+      <div class="what-card">
+        <div class="what-tag">Campaign</div>
+        <div class="what-icon">📝</div>
+        <h3>Executive Summary</h3>
+        <p>A concise creative concept statement that aligns your entire team — designers, photographers, stakeholders — before anyone picks up a camera.</p>
+      </div>
+
+      <div class="what-card">
+        <div class="what-tag">Optional</div>
+        <div class="what-icon">✍️</div>
+        <h3>Caption Generation</h3>
+        <p>Ask Brief Builder to write AI-generated captions for Instagram, website headers, or press copy — tailored to the campaign's tone and message.</p>
+      </div>
+
+      <div class="what-card featured">
+        <div class="what-tag">One Link</div>
+        <div class="what-icon">🔗</div>
+        <h3>Shareable Brief</h3>
+        <p>Everything above, packaged into one clean, professional document. Send one link. No email threads. No confusion.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     HOW IT WORKS
+=========================================================== -->
+<section class="s how" id="how-it-works">
+  <div class="c">
+    <div class="tc">
+      <span class="eyebrow">How It Works</span>
+      <h2 class="stitle">From brief to photographer-ready in minutes.</h2>
+      <p class="ssub">Three steps. No design skills needed. No hours on Pinterest.</p>
+    </div>
+
+    <div class="steps">
+
+      <!-- Step 1 -->
+      <div class="step-row">
+        <div class="step-txt">
+          <div class="step-num">1</div>
+          <h3>Upload your brand assets</h3>
+          <p>Past shoots, logo, color palette, brand guidelines — Brief Builder analyzes your visual style and learns what "on-brand" actually means for your brand. No manual configuration. No generic templates.</p>
+        </div>
+        <div class="step-vis">
+          <div class="up-mock">
+            <div class="up-zone">
+              <span class="ico">📁</span>
+              <p><strong>Drop your brand assets here</strong>Past shoots, logo, brand guidelines, color palette</p>
+            </div>
+            <div class="chips">
+              <span class="chip">✓ brand-guidelines.pdf</span>
+              <span class="chip">✓ logo.png</span>
+              <span class="chip">✓ 12 past photos</span>
+              <span class="chip">✓ color-palette.png</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-row flip">
+        <div class="step-txt">
+          <div class="step-num">2</div>
+          <h3>AI generates your complete brief</h3>
+          <p>In minutes, Brief Builder produces your full creative document: moodboard, shot list, brand voice guide, executive summary, and optional captions. Everything structured, labeled, and on-brand — no random Pinterest pins.</p>
+        </div>
+        <div class="step-vis">
+          <div class="brief-mock">
+            <div class="bm-header">
+              <span class="bm-title">Generating Brief…</span>
+              <span class="bm-badge">⚡ 8 min avg</span>
+            </div>
+            <div class="bm-sections">
+              <div class="bm-section-row">
+                <div class="bm-sec-dot" style="background:var(--green);"></div>
+                <span class="bm-sec-label">Executive Summary</span>
+                <span class="bm-sec-check">✓</span>
+              </div>
+              <div class="bm-section-row">
+                <div class="bm-sec-dot" style="background:var(--green);"></div>
+                <span class="bm-sec-label">Brand Voice & Style</span>
+                <span class="bm-sec-check">✓</span>
+              </div>
+              <div class="bm-section-row">
+                <div class="bm-sec-dot" style="background:var(--green);"></div>
+                <span class="bm-sec-label">AI Moodboard</span>
+                <span class="bm-sec-check">✓</span>
+              </div>
+              <div class="bm-section-row">
+                <div class="bm-sec-dot" style="background:#ffd000;"></div>
+                <span class="bm-sec-label">Shot List (11 shots)</span>
+                <span class="bm-sec-check" style="color:#ffd000;">…</span>
+              </div>
+              <div class="bm-section-row" style="opacity:.4;">
+                <div class="bm-sec-dot" style="background:rgba(255,255,255,.2);"></div>
+                <span class="bm-sec-label">Caption Generation</span>
+              </div>
+            </div>
+            <div class="bm-progress">
+              <span>75%</span>
+              <div class="bm-bar"><div class="bm-bar-fill" style="width:75%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-row">
+        <div class="step-txt">
+          <div class="step-num">3</div>
+          <h3>Share one clean link</h3>
+          <p>Your entire brief — moodboard, shot list, brand voice, captions — lives at one URL. Send it to your photographer, your team, your client. Everyone's aligned before anyone picks up a camera.</p>
+        </div>
+        <div class="step-vis">
+          <div class="share-mock">
+            <div class="share-title">📤 Share your brief</div>
+            <div class="share-link">
+              <span>briefbuilder.com/b/spring-campaign-2025</span>
+              <span class="copy">Copy</span>
+            </div>
+            <div style="font-size:.72rem;color:var(--gray);text-align:center;">
+              Photographer sees a structured, professional brief — not 47 Pinterest screenshots
+            </div>
+            <div class="share-preview-box">
+              <div class="share-preview-label">Photographer view</div>
+              <div class="mini-grid">
+                <div class="mini-cell"><img src="images/DSC03575.jpeg" alt=""></div>
+                <div class="mini-cell"><img src="images/TEA_8774.jpeg" alt=""></div>
+                <div class="mini-cell"><img src="images/TEA_8532.jpeg" alt=""></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     BEFORE / AFTER
+=========================================================== -->
+<section class="s bva" id="comparison">
+  <div class="c">
+    <div class="tc">
+      <span class="eyebrow" style="color:var(--green);">The Difference</span>
+      <h2 class="stitle">Before vs. After Brief Builder.</h2>
+      <p class="ssub ssub-dark">
+        On the left: the chaos you live with now. On the right: what Brief Builder produces. Click the tabs to see each section.
+      </p>
+    </div>
+
+    <div class="bva-layout">
+
+      <!-- LEFT: Pinterest chaos -->
+      <div class="bva-card bva-before">
+        <div class="bva-head bef">
+          <span class="bva-label">❌ How you do it now</span>
+          <span class="bva-time">~2 hrs</span>
+        </div>
+        <div class="pinterest-board-wrap">
+          <div class="p-topbar">
+            <div class="p-logo">P</div>
+            <div class="p-info">Spring 2025 Inspo <span>· 47 pins · 3 contributors</span></div>
+          </div>
+          <div class="masonry">
+            <!-- Varying heights to show chaos -->
+            <div class="pin" style="grid-row:span 2;">
+              <img src="images/DSC03580.jpeg" alt="" style="height:200px;object-fit:cover;">
+              <span class="save-btn">Save</span>
+              <div class="pin-note">maybe?? too casual idk</div>
+            </div>
+            <div class="pin">
+              <img src="images/TEA_8532.jpeg" alt="" style="height:88px;object-fit:cover;">
+              <span class="save-btn">Save</span>
+            </div>
+            <div class="pin">
+              <img src="images/TEA_8774.jpeg" alt="" style="height:88px;object-fit:cover;filter:saturate(1.4);">
+              <div class="pin-note">wrong colors but close</div>
+            </div>
+            <div class="pin">
+              <img src="images/DSC03438.jpeg" alt="" style="height:100px;object-fit:cover;">
+              <span class="save-btn">Save</span>
+            </div>
+            <div class="pin" style="grid-column:span 2;">
+              <img src="images/TEA_8390.jpeg" alt="" style="height:75px;width:100%;object-fit:cover;">
+              <div class="pin-note">for lighting ref ONLY not style</div>
+            </div>
+            <div class="pin" style="grid-column:span 3;background:#f0f0f0;display:flex;align-items:center;justify-content:center;min-height:36px;">
+              <span style="font-size:.7rem;color:#bbb;">+ 41 more pins… 😩</span>
+            </div>
+          </div>
+          <div class="p-chaos">47 pins. 3 contributors. Still no clear direction.</div>
+        </div>
+        <div class="bva-caption bef">"2 hours on Pinterest. Still not sure if this is right."</div>
+      </div>
+
+      <!-- RIGHT: Brief Builder output (tabbed) -->
+      <div class="bva-card bva-after">
+        <div class="bva-head aft">
+          <span class="bva-label">✅ Brief Builder Output</span>
+          <span class="bva-time">~8 min</span>
+        </div>
+        <div class="bb-output">
+          <!-- Tab bar -->
+          <div class="tab-bar" id="tab-bar">
+            <button class="tab-btn active" data-tab="moodboard">🎨 Moodboard</button>
+            <button class="tab-btn" data-tab="shotlist">📋 Shot List</button>
+            <button class="tab-btn" data-tab="brandvoice">🎯 Brand Voice</button>
+            <button class="tab-btn" data-tab="captions">✍️ Captions</button>
+          </div>
+
+          <!-- Tab: Moodboard -->
+          <div class="tab-pane active" id="tab-moodboard">
+            <div class="mb-grid">
+              <div class="mb-tile"><img src="images/DSC03575.jpeg" alt=""><div class="mb-label">Hero Shot</div></div>
+              <div class="mb-tile"><img src="images/TEA_8774.jpeg" alt=""><div class="mb-label">Lifestyle</div></div>
+              <div class="mb-tile"><img src="images/TEA_8532.jpeg" alt=""><div class="mb-label">Product Detail</div></div>
+              <div class="mb-tile"><img src="images/DSC03438.jpeg" alt=""><div class="mb-label">Context</div></div>
+              <div class="mb-tile"><img src="images/TEA_8390.jpeg" alt=""><div class="mb-label">Ambient</div></div>
+              <div class="mb-tile"><img src="images/DSC03329.jpeg" alt=""><div class="mb-label">Supporting</div></div>
+            </div>
+            <div class="mb-palette">
+              <div class="mb-sw" style="background:#1a1a2e;"></div>
+              <div class="mb-sw" style="background:#2d4a3e;"></div>
+              <div class="mb-sw" style="background:#00C853;"></div>
+              <div class="mb-sw" style="background:#e8f5e9;"></div>
+              <div class="mb-sw" style="background:#f5f0e8;"></div>
+            </div>
+          </div>
+
+          <!-- Tab: Shot List -->
+          <div class="tab-pane" id="tab-shotlist">
+            <div class="shot-list">
+              <div class="shot-row">
+                <span class="shot-priority hero">Hero</span>
+                <div>
+                  <div class="shot-name">Opening Brand Shot</div>
+                  <div class="shot-spec">Wide angle · natural light · off-center composition · for OOH + web hero</div>
+                </div>
+                <span class="shot-check">✓</span>
+              </div>
+              <div class="shot-row">
+                <span class="shot-priority hero">Hero</span>
+                <div>
+                  <div class="shot-name">Lifestyle Moment</div>
+                  <div class="shot-spec">50mm · golden hour · candid · for social (4:5 crop)</div>
+                </div>
+                <span class="shot-check">✓</span>
+              </div>
+              <div class="shot-row">
+                <span class="shot-priority sup">Support</span>
+                <div>
+                  <div class="shot-name">Product in Context</div>
+                  <div class="shot-spec">Macro · diffused window light · overhead · for press kit</div>
+                </div>
+                <span class="shot-check">✓</span>
+              </div>
+              <div class="shot-row">
+                <span class="shot-priority sup">Support</span>
+                <div>
+                  <div class="shot-name">Team / Energy Shot</div>
+                  <div class="shot-spec">35mm · candid group · natural outdoor · for LinkedIn</div>
+                </div>
+                <span class="shot-check">✓</span>
+              </div>
+              <div class="shot-row">
+                <span class="shot-priority det">Detail</span>
+                <div>
+                  <div class="shot-name">Texture / Close-Up</div>
+                  <div class="shot-spec">100mm macro · side light · for Instagram story</div>
+                </div>
+                <span class="shot-check">✓</span>
+              </div>
+              <div style="text-align:center;font-size:.68rem;color:rgba(255,255,255,.3);padding-top:6px;">
+                + 6 more shots · 60+ deliverables · RAW + JPEG + PNG
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Brand Voice -->
+          <div class="tab-pane" id="tab-brandvoice">
+            <div class="bv-section">
+              <div>
+                <div style="font-size:.65rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Brand Adjectives</div>
+                <div class="bv-adjectives">
+                  <span class="bv-adj">Warm</span>
+                  <span class="bv-adj">Minimal</span>
+                  <span class="bv-adj">Authentic</span>
+                  <span class="bv-adj">Energetic</span>
+                  <span class="bv-adj">Premium</span>
+                </div>
+              </div>
+              <div class="bv-block">
+                <div class="bv-block-label">Tone & Aesthetic</div>
+                <div class="bv-block-content">Natural light preferred. Off-center composition. Candid over posed. Preserve texture and imperfection — this is not a glossy campaign. Think editorial, not commercial.</div>
+              </div>
+              <div class="bv-block">
+                <div class="bv-block-label">Reference Aesthetics</div>
+                <div class="bv-refs">
+                  <span class="bv-ref">Aesop</span>
+                  <span class="bv-ref">Glossier</span>
+                  <span class="bv-ref">Le Labo</span>
+                  <span class="bv-ref">Kinfolk Mag</span>
+                </div>
+              </div>
+              <div class="bv-block">
+                <div class="bv-block-label">What to Avoid</div>
+                <div class="bv-block-content bv-avoid">
+                  ✗ Bright white studio backgrounds &nbsp; ✗ Over-retouched skin &nbsp; ✗ Generic stock photo poses &nbsp; ✗ Flash photography
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: Captions -->
+          <div class="tab-pane" id="tab-captions">
+            <div class="cap-list">
+              <div class="cap-item">
+                <div class="cap-platform">Instagram Caption</div>
+                <div class="cap-text">The shoot that started with a clear brief ends with photos that actually tell your story. No revision loops. No "that's not quite what I meant."</div>
+                <div class="cap-tags">#ContentCreation #MarketingTeams #PhotoBrief</div>
+              </div>
+              <div class="cap-item">
+                <div class="cap-platform">Website Hero Copy</div>
+                <div class="cap-text">Stop briefing photographers on vibes and screenshots. Brief Builder turns your brand assets into a complete, structured creative brief — in minutes.</div>
+              </div>
+              <div class="cap-item">
+                <div class="cap-platform">LinkedIn Post</div>
+                <div class="cap-text">We coordinated 78+ photo shoots. The ones with clear briefs needed 3x fewer revisions. Brief Builder is what we wish existed from day one.</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end .bb-output -->
+        <div class="bva-caption aft">"Complete brief in 8 minutes. Photographer loved it."</div>
+      </div>
+
+    </div><!-- end .bva-layout -->
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     GALLERY
+=========================================================== -->
+<section class="s gallery" id="gallery">
+  <div class="c">
+    <div class="tc">
+      <span class="eyebrow">Real Results</span>
+      <h2 class="stitle">What structured briefs produce.</h2>
+      <p class="ssub">78+ shoots coordinated. When the brief is clear, the photographer delivers. Every time.</p>
+    </div>
+
+    <div class="gal-grid">
+      <div class="gal-item">
+        <img src="images/DSC03575.jpeg" alt="Outdoor lifestyle photography">
+        <div class="gal-overlay"></div>
+        <div class="gal-cap">Outdoor lifestyle · McGill</div>
+      </div>
+      <div class="gal-item">
+        <img src="images/TEA_8774.jpeg" alt="Professional event photography">
+        <div class="gal-overlay"></div>
+        <div class="gal-cap">Professional event · Warm indoor</div>
+      </div>
+      <div class="gal-item">
+        <img src="images/TEA_8390.jpeg" alt="Conference photography">
+        <div class="gal-overlay"></div>
+        <div class="gal-cap">Conference · Large format</div>
+      </div>
+      <div class="gal-item">
+        <img src="images/TEA_8532.jpeg" alt="Product photography">
+        <div class="gal-overlay"></div>
+        <div class="gal-cap">Product photography · Detail</div>
+      </div>
+      <div class="gal-item">
+        <img src="images/DSC03438.jpeg" alt="Group event photography">
+        <div class="gal-overlay"></div>
+        <div class="gal-cap">Group event · Natural light</div>
+      </div>
+      <div class="gal-item">
+        <img src="images/DSC03580.jpeg" alt="Lifestyle action photography">
+        <div class="gal-overlay"></div>
+        <div class="gal-cap">Lifestyle · Action</div>
+      </div>
+      <div class="gal-item">
+        <img src="images/DSC03329.jpeg" alt="Campus event photography">
+        <div class="gal-overlay"></div>
+        <div class="gal-cap">Campus event · Editorial</div>
+      </div>
+      <div class="gal-item" style="background:#0a0a0a;display:flex;align-items:center;justify-content:center;border-radius:14px;">
+        <div style="text-align:center;padding:24px;">
+          <div style="font-size:3rem;margin-bottom:12px;">📸</div>
+          <div style="color:#fff;font-size:1rem;font-weight:700;margin-bottom:6px;">78+ shoots</div>
+          <div style="color:var(--green);font-size:.8rem;">coordinated with structured briefs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gal-cta">
+      <p>Every one of these shoots started with a <strong>clear, structured brief</strong>.<br>Brief Builder gives every marketing team that same superpower.</p>
+      <a href="#waitlist" class="btn btn-green">Join the Waitlist</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     WHO IT'S FOR
+=========================================================== -->
+<section class="s wif" id="for">
+  <div class="c">
+    <div class="tc">
+      <span class="eyebrow">Who It's For</span>
+      <h2 class="stitle">Who Brief Builder is for.</h2>
+      <p class="ssub ssub-dark">If you brief photographers and hate how messy the current process is, this is built for you.</p>
+    </div>
+    <div class="wif-grid">
+      <div class="wif-card">
+        <div class="wif-ico">🏢</div>
+        <h3>In-house marketing teams</h3>
+        <p>Stop spending hours on Pinterest. Create complete, professional briefs in minutes and get better results from every shoot.</p>
+      </div>
+      <div class="wif-card">
+        <div class="wif-ico">🎯</div>
+        <h3>Marketing agencies</h3>
+        <p>Standardize your briefing process across clients. Onboard photographers faster. Deliver consistent quality that makes clients say wow.</p>
+      </div>
+      <div class="wif-card">
+        <div class="wif-ico">✨</div>
+        <h3>Freelance creatives</h3>
+        <p>Show up with professional briefs that make clients trust you instantly. Less back-and-forth, better outcomes, more referrals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     STATS
+=========================================================== -->
+<section class="s stats" id="stats">
+  <div class="c">
+    <div class="tc">
+      <span class="eyebrow">Built on Real Experience</span>
+      <h2 class="stitle">Built by people who lived the pain.</h2>
+      <p class="ssub">
+        We've coordinated 78+ photo shoots through student clubs at McGill. Every miscommunication, every "wait, I thought you meant X" taught us something. Brief Builder is what we wish existed.
+      </p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-n">78+</div>
+        <div class="stat-l">Shoots coordinated<br>with structured briefs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">~90</div>
+        <div class="stat-l">Minutes saved<br>per brief</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">3×</div>
+        <div class="stat-l">Fewer revision rounds<br>when briefs are clear</div>
+      </div>
+    </div>
+    <p class="stats-note">
+      <strong>Brief Builder is what we wish existed when we were drowning in Pinterest boards and Google Docs.</strong><br>
+      Now we're building it for every marketing team that's been there.
+    </p>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     WAITLIST (TALLY EMBED)
+=========================================================== -->
+<section class="s waitlist" id="waitlist">
+  <div class="wl-inner">
+    <div class="tc">
+      <span class="eyebrow">Early Access</span>
+      <h2 class="stitle">Join the Waitlist.</h2>
+      <p class="ssub">
+        Be the first to access Brief Builder when we launch. Stop wasting time on Pinterest — get early access and help shape the product.
+      </p>
+    </div>
+
+    <!-- Tally Embed -->
+    <div class="tally-wrap">
+      <iframe
+        id="tally-frame"
+        src="https://tally.so/embed/eq9zKo?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+        width="100%"
+        height="600"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="Brief Builder Waitlist">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     FAQ
+=========================================================== -->
+<section class="s faq" id="faq">
+  <div class="c">
+    <div class="tc">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="stitle">Frequently asked questions.</h2>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q">
+          How is this different from just using Pinterest?
+          <svg class="faq-chev" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Pinterest is for inspiration, not structured briefs. You get random pins that take hours to organize and don't tell your photographer how to shoot. Brief Builder generates a complete creative document — moodboard, shot list, brand voice guide, and captions — based on your actual brand assets. One professional output, not 47 screenshots.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Does the AI understand my specific brand style?
+          <svg class="faq-chev" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Yes. You upload your brand assets — past shoots, logos, color palette, brand guidelines — and the AI analyzes your visual aesthetic to generate a brief that actually matches your brand, not whatever's trending on Pinterest today.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          What exactly is in the generated brief?
+          <svg class="faq-chev" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Your brief includes: (1) Executive summary — the campaign concept in one paragraph, (2) Brand voice & style — adjectives, tone, references, and what to avoid, (3) AI moodboard — labeled reference images by shot type, (4) Shot list — priority-ranked table with technical specs, and optionally (5) AI-written captions for social, web, or press use.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Do I still need to hire a photographer?
+          <svg class="faq-chev" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Yes. Brief Builder prepares the creative brief and aligns your team — it doesn't replace the photographer. Think of it as the tool that makes every briefing conversation dramatically more productive.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Can I still use Pinterest for inspiration?
+          <svg class="faq-chev" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">Absolutely. Use Pinterest to explore and brainstorm. Then use Brief Builder to transform those ideas into a structured, professional brief. Pinterest is the messy sketchbook — Brief Builder is the final document.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          When will this be available?
+          <svg class="faq-chev" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-a">We're validating demand now. Early access rolls out to waitlist members first — the sooner you join, the earlier you get in. No credit card required to join the waitlist.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     FINAL CTA
+=========================================================== -->
+<section class="fcta" id="cta">
+  <div class="fcta-inner">
+    <h2>Stop wasting hours<br>on Pinterest.</h2>
+    <p>Join the waitlist and be the first to get a complete, AI-generated photo brief — moodboard, shot list, brand voice, and captions — in minutes.</p>
+    <div class="fcta-btns">
+      <a href="#waitlist" class="btn btn-white">
+        Join the Waitlist
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#how-it-works" class="btn btn-outline">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===========================================================
+     FOOTER
+=========================================================== -->
+<footer>
+  <div class="ft-inner">
+    <a href="#" class="ft-logo">
+      <img src="images/logo.png" alt="Brief Builder" class="ft-logo img">
+      Brief Builder
+    </a>
+    <div class="ft-links">
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy</a>
+    </div>
+    <div class="ft-socials">
+      <a href="#" class="soc" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" class="soc" aria-label="Twitter / X">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" class="soc" aria-label="LinkedIn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+    </div>
+    <p class="ft-copy">© 2025 Brief Builder. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<!-- ===========================================================
+     JAVASCRIPT
+=========================================================== -->
+<script>
+  // ---- Sticky header shadow ----
+  const hdr = document.getElementById('hdr');
+  window.addEventListener('scroll', () => {
+    hdr.classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  // ---- Mobile menu ----
+  const burger = document.getElementById('burger');
+  const mobNav = document.getElementById('mob-nav');
+  burger.addEventListener('click', () => {
+    const open = mobNav.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  mobNav.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobNav.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ---- Hero email → pre-fill Tally + scroll ----
+  document.getElementById('hero-cta-btn').addEventListener('click', () => {
+    const email = document.getElementById('hero-email').value.trim();
+    const tallyFrame = document.getElementById('tally-frame');
+    const base = 'https://tally.so/embed/eq9zKo?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1';
+
+    if (email) {
+      // Tally supports URL pre-filling via query params matching field labels
+      tallyFrame.src = base + '&email=' + encodeURIComponent(email);
+    }
+
+    // Smooth scroll to waitlist section
+    const wl = document.getElementById('waitlist');
+    const offset = hdr.offsetHeight + 16;
+    const top = wl.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+
+  // Also allow Enter key in email field
+  document.getElementById('hero-email').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('hero-cta-btn').click();
+  });
+
+  // ---- Smooth scroll for all # links ----
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) {
+        e.preventDefault();
+        const top = t.getBoundingClientRect().top + window.scrollY - hdr.offsetHeight - 16;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ---- Before/After Tabs ----
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      // Update buttons
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // Update panes
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+    });
+  });
+
+  // ---- FAQ accordion ----
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // ---- Tally embed loader ----
+  var d = document, w = 'https://tally.so/widgets/embed.js';
+  if (!d.querySelector('script[src="' + w + '"]')) {
+    var s = d.createElement('script');
+    s.src = w;
+    s.onload = s.onerror = function() {
+      if (typeof Tally !== 'undefined') Tally.loadEmbeds();
+    };
+    d.body.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
